@@ -8,6 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { mountRoute } from "@/utils/mountRoute";
 import Loader from "@/components/Loader";
 import ClientService from "@/services/ClientService";
+import classNames from "classnames";
 
 const ClientListing = () => {
     const navigate = useNavigate();
@@ -62,12 +63,33 @@ const ClientListing = () => {
 
                         { Header: "Nome", accessor: "firstName" },
                         { Header: "Sobrenome", accessor: "lastName" },
+                        {
+                            Header: "Data de nascimento",
+                            accessor: "birthDate",
+                            Cell: ({ value }: { value: string }) => {
+                                if (!value) return "";
+                                const [year, month, day] = value.split("T")[0].split("-");
+                                return `${day}/${month}/${year}`;
+                            }
+                        },
                         { Header: "Email", accessor: "email" },
                         { Header: "Telefone", accessor: "phoneNumber" },
                         { Header: "Documento", accessor: "documentNumber" },
+                        {
+                            Header: "Ações",
+                            accessor: "id",
+                            Cell: ({ row }) => {
+                                return (
+                                <button 
+                                    className="btn btn-primary"
+                                    onClick={() => navigate(`/clientes/editar/${row.original.id}`)}>
+                                    Editar
+                                </button>
+                                );
+                            }
+                        }
                     ]}
                     query={async () => {
-                        console.log('document', document); 
                         return await ClientService.getAll(document);
                     }}
                     fetchButton={false}

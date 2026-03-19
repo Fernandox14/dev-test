@@ -31,6 +31,7 @@ namespace Application.Client.Queries.ClientByDocumentNumberQuery
                     Email = x.Email,
                     PhoneNumber = x.PhoneNumber,
                     DocumentNumber = x.DocumentNumber,
+                    BirthDate = x.BirthDate,
                     Address = new Models.AddressModel
                     {
                         PostalCode = x.Address.PostalCode,

@@ -1,5 +1,6 @@
 ﻿using Application.Client.Commands.AlterClient;
 using FluentValidation;
+using System;
 
 namespace Application.Client.Commands.CreateClient
 {
@@ -26,6 +27,14 @@ namespace Application.Client.Commands.CreateClient
             RuleFor(x => x.DocumentNumber)
                .NotEmpty()
                .WithMessage((obj, propertyValue) => $"DocumentNumber obrigatório");
+
+            RuleFor(x => x.BirthDate)
+             .NotEmpty()
+             .WithMessage((obj, propertyValue) => $"BirthDate obrigatório");
+
+            RuleFor(x => x.BirthDate)
+                .NotEmpty().WithMessage("BirthDate é obrigatório")
+                .LessThan(DateTime.Now).WithMessage("A data de nascimento não pode ser no futuro");
 
             RuleFor(x => x.Address)
                 .NotNull()

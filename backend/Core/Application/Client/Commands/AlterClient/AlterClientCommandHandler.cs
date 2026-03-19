@@ -34,6 +34,7 @@ namespace Application.User.Commands.UpdateUser
                  request.PhoneNumber,
                  request.Email,
                  request.DocumentNumber,
+                 request.BirthDate,
                  new Address(
                      request.Address.PostalCode,
                      request.Address.AddressLine,
