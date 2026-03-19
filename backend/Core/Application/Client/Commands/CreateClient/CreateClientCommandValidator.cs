@@ -59,7 +59,9 @@ namespace Application.Client.Commands.CreateClient
                     child
                         .RuleFor(x => x.State)
                         .NotEmpty()
-                        .WithMessage((obj, propertyValue) => $"Address.State obrigatório");
+                        .WithMessage((obj, propertyValue) => $"Address.State obrigatório")
+                        .Matches("^[A-Z]{2}$")
+                        .WithMessage("Address.State deve conter exatamente 2 letras maiúsculas de A a Z");
                 });
         }
     }
