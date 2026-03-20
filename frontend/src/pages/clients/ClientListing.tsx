@@ -1,23 +1,47 @@
-import { Suspense, useEffect, useState } from "react";
-import { Button, Card, Row, Form } from "react-bootstrap";
+import { Suspense, useEffect, useState, useRef } from "react";
+import { Button, Card, Row, Form, Col } from "react-bootstrap";
 import { NAVIGATION_PATH } from "@/constants";
 import { Client } from "@/types/api/Client";
 import DataTable from "@/components/DataTable";
 import { Link, useNavigate } from "react-router-dom";
 import Loader from "@/components/Loader";
 import ClientService from "@/services/ClientService";
+import { toastr } from "@/utils/toastr";
 
 const ClientListing = () => {
     const navigate = useNavigate();
     const [date, setDate] = useState<Date>();
     const [document, setDocument] = useState("");
+    const fileInput = useRef<HTMLInputElement>(null);
+
+    const btnImportClick = () => {
+        fileInput.current?.click();
+    };
+
+    const btnFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            try {
+                if (file.type !== "text/csv" && !file.name.endsWith(".csv")) {
+                    toastr({ title: "Por favor, selecione um arquivo CSV.", icon: "error" });
+                    return;
+                }
+                await ClientService.uploadCsv(file);
+                toastr({ title: "Arquivo enviado com sucesso! O processamento ocorrerá em background.", icon: "success" });
+                event.target.value = "";
+            } catch (error) {
+                console.error("Erro no upload:", error);
+                toastr({ title: "Falha ao enviar o arquivo.", icon: "error" });
+            }
+        }
+    };
 
     const btnSearch = () => {
         setDate(new Date());
     };
 
-    const btnClear = () => { 
-        setDocument(""); 
+    const btnClear = () => {
+        setDocument("");
         setDate(new Date());
     };
 
@@ -44,6 +68,14 @@ const ClientListing = () => {
                     />
                     <Button variant="primary" onClick={btnSearch}>Buscar</Button>
                     <Button variant="secondary" onClick={btnClear}>Limpar</Button>
+                    <input
+                        type="file"
+                        ref={fileInput}
+                        style={{ display: 'none' }}
+                        accept=".csv"
+                        onChange={btnFileChange}
+                    />
+                    <Button className="btn-add" variant="outline-secondary" onClick={btnImportClick}>Importar CSV</Button>
                 </div>
             </Card.Header>
 
@@ -71,11 +103,11 @@ const ClientListing = () => {
                             accessor: "id",
                             Cell: ({ row }) => {
                                 return (
-                                <button 
-                                    className="btn btn-primary"
-                                    onClick={() => navigate(`/clientes/editar/${row.original.id}`)}>
-                                    Editar
-                                </button>
+                                    <button
+                                        className="btn btn-primary"
+                                        onClick={() => navigate(`/clientes/editar/${row.original.id}`)}>
+                                        Editar
+                                    </button>
                                 );
                             }
                         }

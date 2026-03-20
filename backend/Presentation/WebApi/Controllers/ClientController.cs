@@ -1,5 +1,6 @@
 ﻿using Application.Client.Commands.AlterClient;
 using Application.Client.Commands.CreateClient;
+using Application.Client.Commands.ImportCsv;
 using Application.Client.Queries.AllClientsQuery;
 using Application.Client.Queries.ClientByDocumentNumberQuery;
 using Application.Client.Queries.ClientByIdQuery;
@@ -65,6 +66,16 @@ namespace WebApi.Controllers
 
             await _mediator.Send(request);
             return NoContent();
+        }
+
+        [HttpPost("import")]
+        [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> CreateFromCsv([FromForm] IFormFile file)
+        {
+            var response = await _mediator.Send(new ImportCsvCommandRequest { File = file });
+
+            return Ok(response);
         }
     }
 }
