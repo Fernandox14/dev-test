@@ -1,14 +1,11 @@
-import React, { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Button, Card, Row, Form } from "react-bootstrap";
 import { NAVIGATION_PATH } from "@/constants";
 import { Client } from "@/types/api/Client";
-import DataTable, { DataTableType } from "@/components/DataTable";
-import { ActionItemType, CrudActions } from "@/components/CrudActions";
+import DataTable from "@/components/DataTable";
 import { Link, useNavigate } from "react-router-dom";
-import { mountRoute } from "@/utils/mountRoute";
 import Loader from "@/components/Loader";
 import ClientService from "@/services/ClientService";
-import classNames from "classnames";
 
 const ClientListing = () => {
     const navigate = useNavigate();
@@ -29,27 +26,21 @@ const ClientListing = () => {
     }, []);
 
     return <>
-        <Row style={{ justifyContent: "end", margin: "10px 0" }}>
+        <Row className="row-client">
             <Link to={NAVIGATION_PATH.CLIENTS.CREATE.ABSOLUTE}>
-                <Button style={{ maxWidth: "fit-content", float: "right" }}>Adicionar</Button>
+                <Button className="btn-add">Adicionar</Button>
             </Link>
         </Row>
         <Card >
-            <Card.Header style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap'
-            }}>
+            <Card.Header className="card-header-client">
                 <Card.Title style={{ marginBottom: 0 }}>Clientes</Card.Title>
-
-                <div style={{ display: 'flex', gap: '10px' }}>
+                <div className="document-number">
                     <Form.Control
                         type="text"
                         placeholder="Número de documento..."
                         value={document}
                         onChange={(e) => setDocument(e.target.value)}
-                        style={{ width: '200px' }}
+                        className="document-number-control"
                     />
                     <Button variant="primary" onClick={btnSearch}>Buscar</Button>
                     <Button variant="secondary" onClick={btnClear}>Limpar</Button>

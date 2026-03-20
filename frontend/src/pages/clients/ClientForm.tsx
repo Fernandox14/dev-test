@@ -134,6 +134,8 @@ const ClientForm = () => {
   const isEdit = !!id;
   const { data } = useSuspenseQuery<Client>({
     queryKey: [ReactQueryKeys.CLIENT, id],
+    staleTime: 0,
+    gcTime: 0,
     meta: {
       fetchFn: async () => {
         if (isEdit) {
